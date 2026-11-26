@@ -11,4 +11,4 @@ Press Apply and next day. The selected patients are treated, everyone's health c
 Repeat step 5 until "Simulation complete" appears. You can press Auto-play instead to run the days automatically, and press it again to pause.
 Scroll to Results to see total reward, gain compared with no treatment, and the charts.
 
-# the code,which is developed me, drawing the core intuition from research papers on Reinforcement Learning and Restless Multi-Armed Bandits.
+# This code was developed by me, drawing its core intuition from research papers on Reinforcement Learning and Restless Multi-Armed Bandits.
