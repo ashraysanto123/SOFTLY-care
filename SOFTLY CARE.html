@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who gets care today? Limited-Pull RMAB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Reenie+Beanie&display=swap">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#0f1f3d;--mut:#5b6b85;--line:#e1e7f0;--navy:#12306b;--teal:#0f9d8a;--tealbg:#e3f5f1;--s0:#d9534f;--s1:#e0a526;--s2:#0f9d8a;--sh:0 1px 2px rgba(15,31,61,.06),0 6px 20px rgba(15,31,61,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1428;--card:#111d38;--ink:#e8eefb;--mut:#93a3c0;--line:#223256;--navy:#6f9bff;--tealbg:#0f3a38;--sh:none}}
+:root[data-theme="dark"]{--bg:#0b1428;--card:#111d38;--ink:#e8eefb;--mut:#93a3c0;--line:#223256;--navy:#6f9bff;--tealbg:#0f3a38;--sh:none}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0;line-height:1.15}
+main{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+section{margin-top:44px}h2{font-size:26px;margin-bottom:6px}.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.hero{padding:56px 0 8px}.hero h1{font-size:clamp(34px,6vw,56px);color:var(--navy);max-width:16ch}
+.hero p{color:var(--mut);font-size:17px;max-width:62ch}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:13px}
+.flow i{color:var(--mut);font-style:normal}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:16px}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13px}label output{float:right;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;cursor:pointer}
+button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root:not([data-theme="light"]) button.p{color:#0b1428}
+button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.docs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.doc{display:flex;align-items:center;gap:8px;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;font-weight:600;font-size:13px;min-width:150px}
+.doc.on{border:1.5px solid var(--teal);background:var(--tealbg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.step{font-size:13px;color:var(--mut)}.step b{color:var(--ink);display:block;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pt{position:relative;transition:border-color .3s,box-shadow .3s}
+.pt.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.top{display:flex;justify-content:space-between;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.tag.t{background:var(--tealbg);color:var(--teal);border-color:var(--teal)}
+.kv{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}.kv b{color:var(--ink)}
+.why{font-size:12.5px;margin-top:9px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.mini{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:3px;background:var(--line)}
+.hist{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}.hist i{width:9px;height:9px;border-radius:2px;background:var(--line)}.hist i.x{background:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat b{display:block;font-size:26px;font-family:"Source Serif 4",serif;color:var(--navy)}.stat span{font-size:12.5px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+svg text{fill:var(--mut);font-size:11px;font-family:Inter,sans-serif}
+.note{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.err{color:var(--s0);font-weight:600}
+:root,:root[data-theme="dark"],:root[data-theme="light"],:root:not([data-theme="light"]){color-scheme:light;--bg:#FDFCF8;--card:#fff;--ink:#292524;--mut:#6b625c;--line:#efede8;--navy:#292524;--teal:#c4675f;--tealbg:#FFF0EE;--s0:#E58F89;--s1:#E8C28A;--s2:#8DB89A;--sh:0 4px 20px -2px rgba(0,0,0,.05)}
+body{font-family:Outfit,system-ui,sans-serif;font-size:16px;font-weight:400;position:relative;overflow-x:hidden}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(30px,5vw,44px)}
+.hand{font-family:'Reenie Beanie',cursive;font-weight:400;color:#d9847d;font-size:1.25em;letter-spacing:0}
+.hero{text-align:center;padding:64px 0 10px}.hero h1{font-size:clamp(44px,9vw,84px);color:var(--ink);max-width:14ch;margin:0 auto}
+.hero p{margin:20px auto 0;max-width:500px}.flow{justify-content:center}
+.flow span,.tag,.doc,.note,.pill{border-radius:99px}.note{border-radius:1.25rem}
+.card{border-radius:2rem;padding:22px;border-color:var(--line)}.pt.card{border-radius:1.75rem}
+button{border-radius:99px;font-weight:500;padding:11px 20px;transition:transform .3s}button:hover:not(:disabled){transform:scale(1.03)}
+button.p{background:#FFB7B2;border-color:#FFB7B2;color:var(--ink);box-shadow:0 6px 18px -6px rgba(255,150,140,.7)}
+.stat b{font-family:Outfit,sans-serif;font-weight:500;color:var(--ink)}
+.pt.sel{box-shadow:0 0 0 2px #FFB7B2 inset;background:#FFF8F6}.doc.on{border-color:#FFB7B2}
+.mini,.hist i{border-radius:99px}
+.blob{position:fixed;z-index:-1;width:min(70vw,420px);aspect-ratio:1;border-radius:50%;filter:blur(80px);opacity:.6;animation:fl 6s ease-in-out infinite}
+.b1{background:#FFE4E1;top:-60px;left:-80px}.b2{background:#E6E6FA;top:30vh;right:-100px;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-10px)}0%,100%{transform:translateY(10px)}}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;mix-blend-mode:overlay;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;width:calc(100% - 32px);max-width:720px;margin:12px auto 0;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(255,255,255,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:var(--sh)}
+.nav .logo{width:22px;height:22px;border-radius:50%;background:#FFB7B2;display:grid;place-items:center}.nav .logo:after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.nav a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}.nav .sp{flex:1}.nav a.cta{background:#292524;color:#fff;padding:8px 16px;border-radius:99px}
+@media(max-width:560px){.nav .lk{display:none}}
+.scroll{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.sc{flex:0 0 288px;height:160px;background:#fff;border-radius:1.5rem;padding:20px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;box-shadow:var(--sh)}
+.sc small{font-size:14px;color:#a8a29e}.sc p{margin:0;font-size:19px;line-height:1.3;color:#292524;transition:color .3s}.sc:hover p{color:#d9847d}
+.faq details{background:#fff;border:1px solid #f5f5f4;border-radius:1rem;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:500;display:flex;justify-content:space-between}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-size:22px;line-height:1;transition:transform .5s}.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 24px 24px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob{animation:none}}
+</style></head><body><div class="grain"></div><div class="blob b1"></div><div class="blob b2"></div>
+<nav class="nav"><span class="logo"></span><a href="#top">Softly care</a><span class="sp"></span><a class="lk" href="#setup">Setup</a><a class="lk" href="#sim">Simulation</a><a class="lk" href="#results">Results</a><a class="cta" href="#sim">Run a day</a></nav><main id="top">
+<header class="hero">
+<h1>Too many patients. Limited doctors. Who gets <span class="hand">care</span> today?</h1>
+<p>Every day a clinic can treat only a few patients. Treating someone can help them stay healthy, but a treatment spent today is a treatment unavailable tomorrow. This demo runs the actual optimization from the research: it plans ahead over the whole period, then picks today’s patients.</p>
+<div class="flow"><span>Patients</span><i>›</i><span>Limited doctors</span><i>›</i><span>Optimization (LP)</span><i>›</i><span>Today’s allocation</span><i>›</i><span>Health outcomes</span></div>
+</header>
+<section><h2>Why not treat everyone?</h2><p class="sub">Facts below are read straight from the health model used by the algorithm.</p><div class="scroll">
+<div class="sc"><small>Every day</small><p>Doctors are the bottleneck: only a few patients can be treated.</p></div>
+<div class="sc"><small>Poor health</small><p>Treatment cuts the chance of staying Poor from 75% to 30%.</p></div>
+<div class="sc"><small>Good health</small><p>Treated Good patients stay Good 90% of the time, versus 70% untreated.</p></div>
+<div class="sc"><small>Planning ahead</small><p>Each patient has limited treatments, so timing matters.</p></div></div></section>
+
+<section id="setup"><h2>Set up the clinic</h2>
+<p class="sub">Defaults work as is. Changing a value and pressing “Apply and reset” starts a new reproducible simulation.</p>
+<div class="card"><div class="cfg" id="cfg"></div>
+<div class="bar"><button class="p" id="apply">Apply and reset</button><span class="note">Health model: 3 states per patient and 2 actions, taken from <code>Limited_pull.py</code> (same transition and reward matrices for every patient).</span></div>
+<div id="model" class="charts"></div></div></section>
+
+<section id="sim"><h2>Allocate care, day by day</h2>
+<p class="sub">Press “Run allocation” to solve the LP for the remaining days. Then “Apply and next day” treats the selected patients and lets every patient’s health change at random according to the model.</p>
+<div class="card"><div class="docs" id="docs"></div>
+<div class="bar"><button class="p" id="run">Run allocation</button><button id="next" disabled>Apply and next day</button><button id="auto">Auto-play</button><button id="reset">Reset</button><span id="status" class="note"></span></div>
+<div class="steps" id="steps"></div></div>
+<div class="grid" id="grid" style="margin-top:14px"></div></section>
+
+<section id="results"><h2>Results</h2>
+<p class="sub">All numbers below come from the simulation you just ran. The comparison line replays the same patients with no interventions at all.</p>
+<div class="stats" id="stats"></div><div class="charts" id="charts"></div></section>
+<section class="faq"><h2>Questions</h2><p class="sub"></p>
+<details><summary>What does the LP solve?</summary><p>It plans expected patient flow across all remaining days, subject to the daily doctor limit and each patient’s treatment limit. Its first-day result tells us how likely each health state is to be treated today.</p></details>
+<details><summary>What is the SPI score?</summary><p>The LP’s chance of treating a patient’s current state today, multiplied by the reward of treating that state. Higher scores are served first.</p></details>
+<details><summary>Why not always treat the sickest patient?</summary><p>The model weighs future outcomes, not only today’s health. A treatment used now cannot be used later, so the LP spends limited treatments where the long-term benefit is expected to be highest.</p></details></section></main>
+<script>
+"use strict";
+// ---------- Model (from Limited_pull.py) ----------
+const S=3,A=2;
+const P=[[[.75,.2,.05],[.2,.6,.2],[.05,.25,.7]],[[.3,.45,.25],[.05,.45,.5],[.02,.08,.9]]];
+const R=[[1,5],[2,7],[3,10]];
+const SN=["Poor","Fair","Good"],SC=["var(--s0)","var(--s1)","var(--s2)"];
+
+// ---------- Optimization (no UI code) ----------
+// Occupancy-measure LP: mu[n,s,a,t]; initial, flow, daily budget K, per-arm remaining pulls.
+function solveLP(states,rem,H,K){
+  const N=states.length,nv=N*S*A*H,ni=H+N,ne=N*S*H,m=ne+ni,W=nv+ni+ne+1,M=1e4;
+  const ix=(n,s,a,t)=>((n*S+s)*A+a)*H+t;
+  const T=[];for(let i=0;i<m;i++)T.push(new Float64Array(W));
+  const er=(t,n,s)=>(t*N+n)*S+s;
+  for(let n=0;n<N;n++)for(let s=0;s<S;s++){
+    for(let t=0;t<H;t++){const r=T[er(t,n,s)];
+      for(let a=0;a<A;a++)r[ix(n,s,a,t)]+=1;
+      if(t==0)r[W-1]=states[n]==s?1:0;
+      else for(let p=0;p<S;p++)for(let a=0;a<A;a++)r[ix(n,p,a,t-1)]-=P[a][p][s];}}
+  for(let t=0;t<H;t++){const r=T[ne+t];for(let n=0;n<N;n++)for(let s=0;s<S;s++)r[ix(n,s,1,t)]=1;r[W-1]=K;}
+  for(let n=0;n<N;n++){const r=T[ne+H+n];for(let s=0;s<S;s++)for(let t=0;t<H;t++)r[ix(n,s,1,t)]=1;r[W-1]=rem[n];}
+  const c=new Float64Array(W-1),basis=new Int32Array(m);
+  for(let n=0;n<N;n++)for(let s=0;s<S;s++)for(let a=0;a<A;a++)for(let t=0;t<H;t++)c[ix(n,s,a,t)]=R[s][a];
+  for(let k=0;k<ni;k++){T[ne+k][nv+k]=1;basis[ne+k]=nv+k;}
+  for(let r=0;r<ne;r++){T[r][nv+ni+r]=1;basis[r]=nv+ni+r;c[nv+ni+r]=-M;}
+  const d=new Float64Array(W);
+  for(let j=0;j<W-1;j++){let v=c[j];for(let r=0;r<ne;r++)v+=M*T[r][j];d[j]=v;}
+  for(let it=0;it<40000;it++){
+    let e=-1,best=1e-9;
+    for(let j=0;j<W-1;j++)if(d[j]>best){e=j;best=d[j];if(it>4000)break;}
+    if(e<0)break;
+    let p=-1,br=Infinity;
+    for(let i=0;i<m;i++){const a=T[i][e];if(a>1e-9){const q=T[i][W-1]/a;if(q<br-1e-12){br=q;p=i;}}}
+    if(p<0)throw new Error("LP is unbounded");
+    const pr=T[p],pv=pr[e];for(let j=0;j<W;j++)pr[j]/=pv;
+    for(let i=0;i<m;i++)if(i!=p){const f=T[i][e];if(Math.abs(f)>1e-14){const r=T[i];for(let j=0;j<W;j++)r[j]-=f*pr[j];}}
+    const f=d[e];for(let j=0;j<W;j++)d[j]-=f*pr[j];
+    basis[p]=e;
+  }
+  const x=new Float64Array(nv);
+  for(let i=0;i<m;i++){const b=basis[i];if(b>=nv&&b<nv+ni+ne&&b>=nv+ni&&T[i][W-1]>1e-6)throw new Error("LP infeasible");if(b<nv)x[b]=T[i][W-1];}
+  let obj=0;for(let j=0;j<nv;j++)obj+=c[j]*x[j];
+  // chi[n][s] = P(pull | state s, first day) ; SPI = chi * R[s][1]
+  const chi=[];
+  for(let n=0;n<N;n++){chi.push([]);for(let s=0;s<S;s++){const a1=x[ix(n,s,1,0)],a0=x[ix(n,s,0,0)];chi[n].push(a0+a1>1e-10?a1/(a0+a1):0);}}
+  const plan=[];for(let n=0;n<N;n++){let q=0;for(let s=0;s<S;s++)for(let t=0;t<H;t++)q+=x[ix(n,s,1,t)];plan.push(q);}
+  return{obj,chi,plan};
+}
+function decide(states,rem,H,K){
+  const t0=performance.now(),{obj,chi,plan}=solveLP(states,rem,H,K);
+  const rank=states.map((s,n)=>({n,s,chi:chi[n][s],spi:chi[n][s]*R[s][1],plan:plan[n]}));
+  rank.sort((a,b)=>Math.abs(b.spi-a.spi)>1e-9?b.spi-a.spi:(b.plan-a.plan)||a.n-b.n);
+  let b=K;for(const r of rank){r.sel=false;if(b>0&&rem[r.n]>0){r.sel=true;b--;}}
+  return{rank,obj,ms:performance.now()-t0};
+}
+
+// ---------- Simulation ----------
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function step(s,a,r){const p=P[a][s];const u=r();return u<p[0]?0:u<p[0]+p[1]?1:2;}
+let cfg={N:8,K:2,T:10,L:1,seed:42},sim,dec=null,timer=null;
+function init(){
+  const r1=rng(cfg.seed),r2=rng(cfg.seed+1);
+  const st=Array.from({length:cfg.N},(_,n)=>n%S);
+  sim={day:0,r1,r2,st,base:st.slice(),rem:Array(cfg.N).fill(cfg.L),cum:0,bcum:0,lp:[],
+    hist:st.map(()=>[]),log:[{states:st.slice(),cum:0,bcum:0,imp:0,det:0,used:0}]};
+  dec=null;
+}
+function run(){
+  if(sim.day>=cfg.T)return;
+  dec=decide(sim.st,sim.rem,cfg.T-sim.day,cfg.K);
+}
+function advance(){
+  if(!dec)run();
+  const sel=new Set(dec.rank.filter(r=>r.sel).map(r=>r.n));
+  let rew=0,brew=0,imp=0,det=0;
+  const nx=sim.st.map((s,n)=>{const a=sel.has(n)?1:0;rew+=R[s][a];const t=step(s,a,sim.r1);if(t>s)imp++;if(t<s)det++;return t;});
+  sim.base=sim.base.map(s=>{brew+=R[s][0];return step(s,0,sim.r2);});
+  sel.forEach(n=>sim.rem[n]--);
+  sim.st.forEach((s,n)=>sim.hist[n].push(sel.has(n)?1:0));
+  sim.lp.push(dec.obj);sim.cum+=rew;sim.bcum+=brew;sim.st=nx;sim.day++;
+  sim.log.push({states:nx.slice(),cum:sim.cum,bcum:sim.bcum,imp,det,used:sel.size});
+  dec=null;
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+function buildCfg(){
+  const f=[["N","Patients",2,10],["K","Doctors per day",1,5],["T","Days",3,12],["L","Treatments allowed per patient",1,5],["seed","Random seed",1,99]];
+  $("cfg").innerHTML=f.map(([k,l,a,b])=>`<label>${l}<output id="o${k}">${cfg[k]}</output><input type="range" id="c${k}" min="${a}" max="${b}" value="${cfg[k]}"></label>`).join("");
+  f.forEach(([k])=>$("c"+k).oninput=e=>$("o"+k).textContent=e.target.value);
+  const lines=a=>P[a].map((p,s)=>`<div class="kv"><span><i class="dot" style="background:${SC[s]}"></i>${SN[s]}</span><b>${p.map(x=>Math.round(x*100)+"%").join(" / ")}</b></div>`).join("");
+  $("model").innerHTML=`<div class="card"><h3 style="font-size:17px">Without treatment</h3><p class="sub" style="margin:4px 0">Chance of next-day state (Poor / Fair / Good)</p>${lines(0)}</div><div class="card"><h3 style="font-size:17px">With treatment</h3><p class="sub" style="margin:4px 0">Treatment shifts patients toward better states</p>${lines(1)}</div><div class="card"><h3 style="font-size:17px">Daily reward by state</h3><p class="sub" style="margin:4px 0">Without / with treatment</p>${R.map((r,s)=>`<div class="kv"><span><i class="dot" style="background:${SC[s]}"></i>${SN[s]}</span><b>${r[0]} / ${r[1]}</b></div>`).join("")}</div>`;
+}
+function mini(p){return`<div class="mini">${p.map((x,i)=>`<i style="width:${x*100}%;background:${SC[i]}"></i>`).join("")}</div>`;}
+function why(r){
+  if(!r)return"Run the allocation to see the algorithm’s decision.";
+  if(r.sel)return r.chi>1e-6?`Selected. The LP plans to treat patients in the <b>${SN[r.s]}</b> state with probability ${(r.chi*100).toFixed(0)}% today, because treating now gives a higher expected long-term benefit under the doctor limit. SPI = ${r.chi.toFixed(2)} × ${R[r.s][1]} = ${r.spi.toFixed(2)}.`:`Selected to use a spare doctor. The LP does not pull this state today (SPI 0), but it plans ${r.plan.toFixed(2)} treatment(s) for this patient over the remaining days, more than other waiting patients.`;
+  if(r.rem<=0)return"Not selected. This patient has already used all allowed treatments.";
+  return`Not selected. Only ${cfg.K} doctor${cfg.K>1?"s":""} per day, and patients with higher SPI (${r.spi.toFixed(2)} here) rank lower than the chosen ones.`;
+}
+function render(){
+  const done=sim.day>=cfg.T,rk=dec?Object.fromEntries(dec.rank.map(r=>[r.n,r])):{};
+  const sel=dec?dec.rank.filter(r=>r.sel):[];
+  $("docs").innerHTML=Array.from({length:cfg.K},(_,i)=>{const r=sel[i];return`<div class="doc ${r?"on":""}">⚕ Doctor ${i+1}${r?` → Patient ${r.n+1}`:" · free"}</div>`;}).join("")+`<span class="note">${dec?`${sel.length} of ${cfg.K} doctors assigned, ${cfg.K-sel.length} free`:`${cfg.K} doctors available`}</span>`;
+  $("status").textContent=done?"Simulation complete.":`Day ${sim.day+1} of ${cfg.T}`;
+  $("run").disabled=done||!!timer;$("next").disabled=done||!dec||!!timer;$("auto").textContent=timer?"Pause":"Auto-play";$("auto").disabled=done&&!timer;
+  const lead=sim.st.length;
+  $("steps").innerHTML=dec?[["Read states",`${lead} patients: ${[0,1,2].map(s=>sim.st.filter(x=>x==s).length+" "+SN[s]).join(", ")}.`],["Solve LP",`Plans ${cfg.T-sim.day} remaining day(s). Expected total reward: ${dec.obj.toFixed(2)} (${dec.ms.toFixed(0)} ms).`],["Rank by SPI","Index = chance the LP treats this state today × treated reward."],["Assign doctors",`Top ${cfg.K} patients with treatments left receive care.`]].map(([a,b])=>`<div class="step"><b>${a}</b>${b}</div>`).join(""):`<div class="step">Four things happen when you run the allocation: read states, solve the LP, rank patients by SPI, assign doctors.</div>`;
+  $("grid").innerHTML=sim.st.map((s,n)=>{const r=rk[n];if(r)r.rem=sim.rem[n];const a=r&&r.sel?1:0;
+    return`<div class="card pt ${r&&r.sel?"sel":""}"><div class="top"><b>Patient ${n+1}</b><span class="tag ${r&&r.sel?"t":""}">${r?(r.sel?"Treated today":"Not treated"):"Waiting"}</span></div>
+    <div class="kv"><span><i class="dot" style="background:${SC[s]}"></i>${SN[s]} health</span><b>SPI ${r?r.spi.toFixed(2):"–"}</b></div>
+    <div class="kv"><span>Reward today</span><b>${R[s][a]}${r?"":` (${R[s][0]} if untreated)`}</b></div>
+    <div class="kv"><span>Treatments left</span><b>${sim.rem[n]}</b></div>
+    <div class="kv"><span>LP planned treatments</span><b>${r?r.plan.toFixed(2):"–"}</b></div>
+    <div class="kv" style="display:block">Next-day odds untreated${mini(P[0][s])}Next-day odds treated${mini(P[1][s])}</div>
+    <div class="hist" title="History: green = treated">${sim.hist[n].map(h=>`<i class="${h?"x":""}"></i>`).join("")||"<span class='kv' style='margin:0'>No history yet</span>"}</div>
+    <div class="why">${why(r)}</div></div>`;}).join("");
+  stats();
+}
+function line(series,title,yl){
+  const w=460,h=220,p=34,n=series[0].v.length,mx=Math.max(1,...series.flatMap(s=>s.v)),X=i=>p+i*(w-p-10)/Math.max(1,n-1),Y=v=>h-24-v/mx*(h-44);
+  return`<div class="card"><h3 style="font-size:16px">${title}</h3><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${title}">
+  ${[0,.5,1].map(f=>`<line x1="${p}" x2="${w-10}" y1="${Y(mx*f)}" y2="${Y(mx*f)}" stroke="var(--line)"/><text x="2" y="${Y(mx*f)+4}">${(mx*f).toFixed(0)}</text>`).join("")}
+  ${series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-dasharray="${s.d||0}" points="${s.v.map((v,i)=>X(i)+","+Y(v)).join(" ")}"><title>${s.l}</title></polyline>`).join("")}
+  <text x="${p}" y="${h-6}">Day 0</text><text x="${w-40}" y="${h-6}">Day ${n-1}</text></svg>
+  <div class="kv" style="justify-content:flex-start;gap:14px">${series.map(s=>`<span><i class="dot" style="background:${s.c}"></i>${s.l}: <b>${s.v[n-1].toFixed(0)}</b></span>`).join("")}</div></div>`;
+}
+function stats(){
+  const L=sim.log,u=L.reduce((a,l)=>a+l.used,0),imp=L.reduce((a,l)=>a+l.imp,0),det=L.reduce((a,l)=>a+l.det,0),d=Math.max(1,sim.day);
+  const items=[[sim.cum.toFixed(0),"Total reward (policy)"],[(sim.cum-sim.bcum).toFixed(0),"Gain vs no treatment"],[(sim.cum/cfg.N).toFixed(1),"Reward per patient"],[u,"Treatments given"],[imp+" / "+det,"Improved / worsened (transitions)"],[(u/(d*cfg.K)*100).toFixed(0)+"%","Doctor utilization"]];
+  $("stats").innerHTML=items.map(([a,b])=>`<div class="card stat"><b>${a}</b><span>${b}</span></div>`).join("");
+  const dist=L.map(l=>[0,1,2].map(s=>l.states.filter(x=>x==s).length));
+  const bw=Math.min(36,380/L.length),H=170;
+  const stack=`<div class="card"><h3 style="font-size:16px">Health-state mix over time</h3><svg viewBox="0 0 460 220" width="100%" role="img" aria-label="Health state distribution per day">${dist.map((d,i)=>{let y=190;return d.map((c,s)=>{const hh=c/cfg.N*H;y-=hh;return`<rect x="${34+i*(bw+3)}" y="${y}" width="${bw}" height="${hh}" fill="${SC[s]}"><title>Day ${i}: ${c} ${SN[s]}</title></rect>`;}).join("")+`<text x="${34+i*(bw+3)}" y="208">${i}</text>`;}).join("")}</svg><div class="kv" style="justify-content:flex-start;gap:14px">${SN.map((n,s)=>`<span><i class="dot" style="background:${SC[s]}"></i>${n}</span>`).join("")}</div></div>`;
+  const lp=sim.lp.length?`<div class="note">LP expected total at start of each day (not a simulation result): ${sim.lp.map(v=>v.toFixed(1)).join(", ")}. Realized reward varies because health changes are random.</div>`:"";
+  $("charts").innerHTML=(L.length>1?line([{l:"LP policy",c:"var(--teal)",v:L.map(l=>l.cum)},{l:"No treatment",c:"var(--mut)",d:"5 4",v:L.map(l=>l.bcum)}],"Cumulative reward"):`<div class="note">Charts appear after the first day.</div>`)+(L.length>1?stack:"")+lp;
+}
+function safe(f){try{f();}catch(e){stop();$("status").innerHTML=`<span class="err">Error: ${e.message}</span>`;return;}render();}
+function stop(){clearInterval(timer);timer=null;}
+$("apply").onclick=()=>{stop();["N","K","T","L","seed"].forEach(k=>cfg[k]=+$("c"+k).value);init();run();render();};
+$("run").onclick=()=>{$("status").textContent="Solving LP…";$("run").disabled=true;setTimeout(()=>safe(run),20);};
+$("next").onclick=()=>safe(()=>{advance();run();});
+$("reset").onclick=()=>{stop();init();run();render();};
+$("auto").onclick=()=>{if(timer){stop();render();return;}
+  timer=setInterval(()=>{if(sim.day>=cfg.T){stop();render();return;}safe(()=>{if(!dec)run();advance();run();});},700);render();};
+buildCfg();init();run();render();
+document.querySelectorAll('.hero,section').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.05});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script></body></html>
